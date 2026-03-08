@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arwanda Nur Fatta Amalisa — AI Automation Specialist & Web Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e3a8a;
+            --primary-light: #dbeafe;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --dark-3: #334155;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+            --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            --shadow: 0 4px 24px rgba(15,23,42,0.08);
+            --shadow-lg: 0 12px 48px rgba(15,23,42,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        nav.scrolled { box-shadow: var(--shadow); }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 16px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+        .nav-logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: var(--gray);
+            font-size: 0.9rem; font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-links a.active::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+            height: 2px; background: var(--primary); border-radius: 2px;
+        }
+        .nav-cta {
+            background: var(--primary) !important; color: var(--white) !important;
+            padding: 10px 24px !important; border-radius: 50px !important;
+            font-weight: 600 !important;
+            transition: all 0.3s !important;
+        }
+        .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+        .nav-cta::after { display: none !important; }
+
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .hamburger span { width: 24px; height: 2px; background: var(--dark); transition: 0.3s; border-radius: 2px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding: 120px 32px 80px;
+            background: linear-gradient(180deg, var(--primary-light) 0%, var(--white) 60%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(26,86,219,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; bottom: -100px; left: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto; width: 100%;
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px;
+            align-items: center;
+            position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid rgba(26,86,219,0.15);
+            padding: 8px 16px; border-radius: 50px;
+            font-size: 0.85rem; color: var(--primary); font-weight: 500;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px; background: #22c55e;
+            border-radius: 50%; animation: pulse 2s infinite;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; font-weight: 700;
+            line-height: 1.15; margin-bottom: 20px;
+            color: var(--dark);
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+        .hero h1 em {
+            font-style: italic; color: var(--primary);
+            position: relative;
+        }
+        .hero p {
+            font-size: 1.15rem; line-height: 1.7;
+            color: var(--gray); margin-bottom: 32px;
+            max-width: 520px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+        .hero-buttons {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px; border-radius: 50px;
+            font-size: 0.95rem; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+            cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: var(--gradient); color: var(--white);
+            box-shadow: 0 4px 16px rgba(26,86,219,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,219,0.4); }
+        .btn-outline {
+            background: transparent; color: var(--dark);
+            border: 2px solid rgba(15,23,42,0.15);
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 32px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .hero-card-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 24px;
+        }
+        .hero-avatar {
+            width: 48px; height: 48px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 1.1rem;
+        }
+        .hero-card-name { font-weight: 700; font-size: 1rem; }
+        .hero-card-role { font-size: 0.8rem; color: var(--gray); }
+        .hero-flow {
+            display: flex; align-items: center; gap: 8px;
+            padding: 16px; background: var(--light); border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+        .hero-flow:hover { background: var(--primary-light); }
+        .flow-icon {
+            width: 36px; height: 36px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; flex-shrink: 0;
+        }
+        .flow-arrow { color: var(--gray-light); font-size: 0.8rem; }
+        .flow-label { font-size: 0.8rem; font-weight: 500; color: var(--dark-3); }
+        .fi-purple { background: #ede9fe; }
+        .fi-green { background: #dcfce7; }
+        .fi-red { background: #fee2e2; }
+        .fi-blue { background: #dbeafe; }
+        .fi-yellow { background: #fef3c7; }
+
+        .hero-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+            margin-top: 24px;
+        }
+        .hero-stat {
+            text-align: center; padding: 12px;
+            background: var(--light); border-radius: var(--radius-sm);
+        }
+        .hero-stat .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem; font-weight: 700; color: var(--primary);
+        }
+        .hero-stat .label { font-size: 0.7rem; color: var(--gray); margin-top: 2px; }
+
+        /* ===== ROLES ===== */
+        .roles {
+            padding: 80px 32px;
+            background: var(--white);
+        }
+        .roles-inner {
+            max-width: 1200px; margin: 0 auto;
+        }
+        .roles-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        .role-card {
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(0,0,0,0.06);
+            text-align: center;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+        .role-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        .role-icon {
+            width: 56px; height: 56px; margin: 0 auto 16px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+        }
+        .role-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+        .role-card p { font-size: 0.8rem; color: var(--gray); line-height: 1.5; }
+
+        /* ===== SECTION TITLES ===== */
+        .section-label {
+            font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2px;
+            color: var(--primary); margin-bottom: 12px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem; font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+        .section-title em { font-style: italic; color: var(--primary); }
+        .section-desc {
+            font-size: 1.05rem; color: var(--gray); max-width: 600px;
+            line-height: 1.7; margin-bottom: 48px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects {
+            padding: 100px 32px;
+            background: var(--light);
+        }
+        .projects-inner { max-width: 1200px; margin: 0 auto; }
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+        }
+        .project-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.4s;
+            text-decoration: none; color: inherit;
+            display: block;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .project-preview {
+            height: 200px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-preview .flow-visual {
+            display: flex; align-items: center; gap: 6px;
+            padding: 0 24px;
+        }
+        .flow-node {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.75rem; font-weight: 600;
+            white-space: nowrap;
+        }
+        .flow-connector {
+            width: 24px; height: 2px;
+            background: var(--gray-light);
+            position: relative;
+        }
+        .flow-connector::after {
+            content: '→'; position: absolute;
+            top: -10px; right: -4px;
+            color: var(--gray-light); font-size: 0.8rem;
+        }
+        .project-body { padding: 28px; }
+        .project-tags { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .project-tag {
+            padding: 4px 12px; border-radius: 50px;
+            font-size: 0.7rem; font-weight: 600;
+            background: var(--primary-light); color: var(--primary);
+        }
+        .project-tag.new {
+            background: #dcfce7; color: #16a34a;
+        }
+        .project-card h3 {
+            font-size: 1.15rem; font-weight: 700; margin-bottom: 8px;
+        }
+        .project-card p {
+            font-size: 0.88rem; color: var(--gray); line-height: 1.6;
+        }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 16px; font-size: 0.85rem; font-weight: 600;
+            color: var(--primary);
+        }
+        .project-link:hover { gap: 10px; }
+
+        /* ===== TOOLS ===== */
+        .tools {
+            padding: 100px 32px;
+            background: var(--white);
+        }
+        .tools-inner { max-width: 1200px; margin: 0 auto; }
+        .tools-grid {
+            display: flex; flex-wrap: wrap; gap: 12px;
+            justify-content: center;
+        }
+        .tool-badge {
+            padding: 12px 24px; border-radius: 50px;
+            background: var(--light); border: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.85rem; font-weight: 500; color: var(--dark-3);
+            transition: all 0.3s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .tool-badge:hover {
+            background: var(--primary-light); color: var(--primary);
+            border-color: rgba(26,86,219,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 100px 32px;
+            background: var(--gradient-dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(124,58,237,0.2), transparent 60%);
+        }
+        .cta-inner {
+            max-width: 700px; margin: 0 auto;
+            position: relative; z-index: 1;
+        }
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem; font-weight: 700;
+            color: var(--white); margin-bottom: 16px;
+        }
+        .cta p {
+            font-size: 1.1rem; color: rgba(255,255,255,0.7);
+            margin-bottom: 36px; line-height: 1.7;
+        }
+        .btn-white {
+            background: var(--white); color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 48px 32px;
+            background: var(--dark);
+            text-align: center;
+        }
+        footer p {
+            color: var(--gray); font-size: 0.85rem;
+        }
+        footer a { color: var(--primary); text-decoration: none; }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .fade-in {
+            opacity: 0; transform: translateY(24px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1; transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-visual { display: none; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .roles-grid { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 2rem; }
+            .cta h2 { font-size: 2rem; }
+        }
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 60px; left: 0; right: 0;
+                background: var(--white); padding: 24px 32px;
+                box-shadow: var(--shadow);
+                gap: 16px;
+            }
+            .hero { padding: 100px 20px 60px; }
+            .hero h1 { font-size: 2rem; }
+            .roles-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">Arwanda<span>.</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="active">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#tools">Tools</a>
+                <a href="contact.html" class="nav-cta">Let's Talk</a>
+            </div>
+            <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Available for Projects
+                </div>
+                <h1>I Build <em>Automated Systems</em> That Run Your Business 24/7</h1>
+                <p>AI Automation Specialist, Web Developer & Systems Builder based in Bali. I help businesses save 15+ hours/week by turning manual workflows into intelligent, self-running systems.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Systems →</a>
+                    <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-avatar">A</div>
+                        <div>
+                            <div class="hero-card-name">Arwanda Nur Fatta Amalisa</div>
+                            <div class="hero-card-role">AI Automation Specialist · Bali</div>
+                        </div>
+                    </div>
+                    <div class="hero-flow">
+                        <div class="flow-icon fi-purple">📋</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-icon fi-green">📊</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-icon fi-red">📧</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-icon fi-blue">💬</div>
+                        <span class="flow-label">Auto Booking System</span>
+                    </div>
+                    <div class="hero-flow">
+                        <div class="flow-icon fi-yellow">📨</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-icon fi-purple">🔍</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-icon fi-blue">💬</div>
+                        <span class="flow-label">Urgent Email Alert</span>
+                    </div>
+                    <div class="hero-flow">
+                        <div class="flow-icon fi-green">🔗</div>
+                        <span class="flow-arrow">→</span>
+                        <div class="flow-icon fi-green">📊</div>
+                        <span class="flow-label">Webhook Data Capture</span>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="num">20+</div>
+                            <div class="label">Projects</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num">5+</div>
+                            <div class="label">Countries</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num">15+</div>
+                            <div class="label">Hrs Saved/Week</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROLES -->
+    <section class="roles fade-in">
+        <div class="roles-inner">
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-icon" style="background:#dbeafe">⚡</div>
+                    <h3>AI Automation Specialist</h3>
+                    <p>Building intelligent systems with Make.com, n8n, and AI integrations that run 24/7</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon" style="background:#dcfce7">🔧</div>
+                    <h3>Systems Builder</h3>
+                    <p>Designing end-to-end workflows that connect CRM, email, chat, and databases</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon" style="background:#fef3c7">🌐</div>
+                    <h3>Web Developer</h3>
+                    <p>Beautiful, fast websites with booking systems, WhatsApp integration, and more</p>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon" style="background:#ede9fe">💼</div>
+                    <h3>Virtual Assistant</h3>
+                    <p>Executive support with AI acceleration — email, scheduling, research, and admin</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects fade-in" id="projects">
+        <div class="projects-inner">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Automation <em>Projects</em></h2>
+            <p class="section-desc">Real systems I've built that automate business operations, from booking inquiries to lead management and notifications.</p>
+
+            <div class="projects-grid">
+                <!-- Project 1: Villa Booking -->
+                <a href="project-villa-booking.html" class="project-card">
+                    <div class="project-preview" style="background: linear-gradient(135deg, #dbeafe, #ede9fe);">
+                        <div class="flow-visual">
+                            <div class="flow-node" style="background:#7c3aed;color:white">📋 Form</div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-node" style="background:#22c55e;color:white">📊 Sheets</div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-node" style="background:#ef4444;color:white">📧 Gmail</div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-node" style="background:#0ea5e9;color:white">💬 Telegram</div>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag new">🔥 New</span>
+                            <span class="project-tag">Automation</span>
+                            <span class="project-tag">Hospitality</span>
+                        </div>
+                        <h3>Bali Villa — Auto Booking Reply + Notification</h3>
+                        <p>Automated booking inquiry system: guest fills form → data saved → auto confirmation email → instant Telegram notification to staff.</p>
+                        <span class="project-link">View Details →</span>
+                    </div>
+                </a>
+
+                <!-- Project 2: Email Filter -->
+                <a href="project-email-filter.html" class="project-card">
+                    <div class="project-preview" style="background: linear-gradient(135deg, #fee2e2, #fef3c7);">
+                        <div class="flow-visual">
+                            <div class="flow-node" style="background:#ef4444;color:white">📨 Gmail</div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-node" style="background:#f59e0b;color:white">🔍 Filter</div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-node" style="background:#0ea5e9;color:white">💬 Telegram</div>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag new">🔥 New</span>
+                            <span class="project-tag">Automation</span>
+                            <span class="project-tag">Notification</span>
+                        </div>
+                        <h3>Urgent Email Alert System</h3>
+                        <p>Smart email monitoring: filters incoming emails by keyword "urgent" and instantly sends Telegram notification to your phone.</p>
+                        <span class="project-link">View Details →</span>
+                    </div>
+                </a>
+
+                <!-- Project 3: Webhook -->
+                <a href="project-webhook.html" class="project-card">
+                    <div class="project-preview" style="background: linear-gradient(135deg, #dcfce7, #dbeafe);">
+                        <div class="flow-visual">
+                            <div class="flow-node" style="background:#16a34a;color:white">🔗 Webhook</div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-node" style="background:#22c55e;color:white">📊 Sheets</div>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag new">🔥 New</span>
+                            <span class="project-tag">Automation</span>
+                            <span class="project-tag">Integration</span>
+                        </div>
+                        <h3>Universal Webhook Data Capture</h3>
+                        <p>Receives data from any external source (websites, chatbots, apps) via webhook URL and automatically logs it to Google Sheets.</p>
+                        <span class="project-link">View Details →</span>
+                    </div>
+                </a>
+
+                <!-- Project 4: Web Design -->
+                <a href="project-web-design.html" class="project-card">
+                    <div class="project-preview" style="background: linear-gradient(135deg, #0f172a, #1e3a8a);">
+                        <div style="text-align:center; color:white;">
+                            <div style="font-size:2.5rem; margin-bottom:8px;">🌐</div>
+                            <div style="font-size:0.9rem; font-weight:600;">Web Design Portfolio</div>
+                            <div style="font-size:0.75rem; opacity:0.7;">Villa · Cafe · E-Commerce</div>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="project-tag">Web Design</span>
+                            <span class="project-tag">Multi-page</span>
+                        </div>
+                        <h3>Website Design Projects</h3>
+                        <p>Beautiful, high-performance websites for villas, cafes, and e-commerce businesses. Mobile-first with booking and WhatsApp integration.</p>
+                        <span class="project-link">View Details →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="tools fade-in" id="tools">
+        <div class="tools-inner" style="text-align:center;">
+            <div class="section-label">Tech Stack</div>
+            <h2 class="section-title">Tools I <em>Master</em></h2>
+            <p class="section-desc" style="margin-left:auto;margin-right:auto;">From no-code automation platforms to AI engines and web technologies.</p>
+            <div class="tools-grid">
+                <div class="tool-badge">⚡ Make.com</div>
+                <div class="tool-badge">🤖 ChatGPT API</div>
+                <div class="tool-badge">💬 Telegram Bot API</div>
+                <div class="tool-badge">📊 Google Sheets</div>
+                <div class="tool-badge">📧 Gmail API</div>
+                <div class="tool-badge">🔗 Webhooks</div>
+                <div class="tool-badge">🚀 GoHighLevel</div>
+                <div class="tool-badge">🎯 FunnelGorilla</div>
+                <div class="tool-badge">💬 Manychat</div>
+                <div class="tool-badge">🗣️ Voiceflow</div>
+                <div class="tool-badge">🌐 HTML/CSS/JS</div>
+                <div class="tool-badge">🎨 Canva</div>
+                <div class="tool-badge">🎬 HeyGen AI</div>
+                <div class="tool-badge">🔊 ElevenLabs</div>
+                <div class="tool-badge">📱 Vercel</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-inner">
+            <h2>Ready to Automate Your Business?</h2>
+            <p>Let me build you a system that works while you sleep. From booking automation to AI-powered customer service — I'll make it happen.</p>
+            <a href="contact.html" class="btn btn-white">Let's Talk →</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Arwanda Nur Fatta Amalisa. Built with ♥ in Bali, Indonesia.</p>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Fade in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
